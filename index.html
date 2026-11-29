@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7b3928">
+<title>Willey Family Sedona Countdown</title>
+<style>
+:root{--ink:#2e211b;--cream:#fff7e9;--rust:#8e432e;--gold:#f4c477;--sand:#ead2ad}
+*{box-sizing:border-box}body{margin:0;background:#261b17;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.hero{min-height:100vh;padding:26px 16px 42px;background:linear-gradient(180deg,rgba(25,16,12,.28),rgba(25,16,12,.9)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85') center/cover fixed}
+main{max-width:780px;margin:auto}.kicker{text-align:center;color:#ffe0ac;font-weight:800;letter-spacing:.2em;font-size:.76rem}
+h1{text-align:center;color:#fff2dc;text-transform:uppercase;font-size:clamp(2rem,8vw,4.2rem);line-height:.98;margin:12px 0;text-shadow:0 4px 18px #24100b}
+.subtitle{text-align:center;color:#fff2dc;line-height:1.6;margin:12px 0 24px}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 auto 20px}
+.tile{background:#241914eF;color:#fff4df;border:1px solid #f4d7ac66;border-radius:14px;text-align:center;padding:15px 4px}
+.num{font-size:clamp(1.8rem,7vw,3.1rem);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}.unit{font-size:.65rem;letter-spacing:.12em;margin-top:7px}
+.panel{background:var(--cream);border-radius:17px;padding:19px;margin:14px 0;box-shadow:0 8px 24px #160d0a55}
+.tag{font-size:.68rem;letter-spacing:.1em;font-weight:900;color:#88432d}.panel h2{color:var(--rust);font-size:1.22rem;margin:7px 0}.panel p{line-height:1.55;margin:0}
+ul{padding-left:22px;line-height:1.9;margin:8px 0 0}.checklist li{list-style:none;margin-left:-22px}.checklist input{accent-color:#984b32;margin-right:8px}
+label{font-weight:750;display:block;margin:12px 0 6px}select{width:100%;padding:12px;border:1px solid #cdb99d;border-radius:10px;background:white;font:inherit}
+.options{display:grid;gap:8px;margin-top:10px}.options label{font-weight:500;margin:0;background:#f4e6d1;padding:10px;border-radius:10px}
+button{border:0;border-radius:30px;background:var(--rust);color:white;font-weight:800;font-size:1rem;padding:13px 18px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}.actions button+button{background:#f2c77e;color:#38271d}
+#saved{margin-top:10px;color:#39603a;font-weight:700}.note{text-align:center;color:#ffe6c4;font-size:.83rem;line-height:1.5;margin-top:22px}
+@media(max-width:430px){.hero{background-attachment:scroll}.tile{padding:13px 2px}.unit{font-size:.56rem}}
+</style>
+</head>
+<body><div class="hero"><main>
+<div class="kicker">THE WILLEY FAMILY ADVENTURE</div>
+<h1>Countdown to<br>SEDONA, AZ</h1>
+<div class="subtitle">🚙 Road trip to see Nana &amp; Papa! ❤️<br><strong>Departing December 18, 2026</strong></div>
+<div class="countdown" aria-live="polite">
+<div class="tile"><div class="num" id="days">--</div><div class="unit">DAYS</div></div>
+<div class="tile"><div class="num" id="hours">--</div><div class="unit">HOURS</div></div>
+<div class="tile"><div class="num" id="minutes">--</div><div class="unit">MINUTES</div></div>
+<div class="tile"><div class="num" id="seconds">--</div><div class="unit">SECONDS</div></div>
+</div>
+<section class="panel"><div class="tag">🌵 TODAY'S ARIZONA FUN FACT</div><h2 id="factTitle"></h2><p id="fact"></p></section>
+<section class="panel"><div class="tag">❤️ FAMILY QUESTION OF THE DAY</div><h2>Everyone gets a turn!</h2><p id="question"></p>
+<label for="person">Who's answering?</label><select id="person"><option>Bryan</option><option>Jenny</option><option>Owen</option><option>Eli</option></select>
+<div class="options" id="answers"></div><button style="margin-top:12px;width:100%" onclick="saveAnswer()">Save my answer</button><div id="saved" aria-live="polite"></div></section>
+<section class="panel"><div class="tag">🚙 TODAY'S ROAD-TRIP CHALLENGE</div><h2>Today's little mission</h2><p id="challenge"></p></section>
+<section class="panel"><div class="tag">🏜️ OUR SEDONA BUCKET LIST</div><h2>Things to do together</h2><ul class="checklist">
+<li><label><input type="checkbox">See Cathedral Rock</label></li><li><label><input type="checkbox">Visit Bell Rock</label></li><li><label><input type="checkbox">Explore Oak Creek Canyon</label></li><li><label><input type="checkbox">Take a family Christmas picture</label></li><li><label><input type="checkbox">Make special memories with Nana &amp; Papa</label></li></ul></section>
+<div class="actions"><button onclick="showAnother()">Show another fact &amp; question</button><button onclick="sharePage()">Share this page</button></div>
+<div class="note">🎄 Family time • Red rock views • Christmas memories<br><strong>NANA &amp; PAPA, HERE WE COME! ❤️</strong></div>
+</main></div>
+<script>
+const departure=new Date(2026,11,18,0,0,0);
+function tick(){let ms=Math.max(0,departure-new Date()),d=Math.floor(ms/86400000);ms%=86400000;let h=Math.floor(ms/3600000);ms%=3600000;let m=Math.floor(ms/60000),s=Math.floor(ms/1000)%60;document.getElementById('days').textContent=d;document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0')}
+const cards=[
+['Why are the rocks red?','Sedona’s famous red color comes largely from iron oxide—nature’s version of rust—in the sandstone.','If you could name a red-rock formation, what would you call it?','Everyone picks one Christmas song and one road-trip song for the family playlist.',['Name a rock formation','Pick a favorite trail','Take a family photo']],
+['A sky full of stars','Sedona is known for dark-sky stargazing. On a clear night, you can see a beautiful sky away from city lights.','What constellation would you like to find together?','Look up one constellation everyone wants to spot.',['Find a constellation','Watch the sunset','Look for shooting stars']],
+['A landscape shaped by time','Wind, water and changing temperatures shaped Sedona’s cliffs, buttes and canyons over millions of years.','Would you rather explore a canyon, a forest, or a scenic overlook?','Each person chooses one scenic stop they hope to see.',['Explore a canyon','Visit a forest','See a scenic overlook']],
+['Desert neighbors','The high-desert country around Sedona is home to mule deer, javelina, rabbits and many kinds of birds.','Which Arizona animal would you be most excited to see?','Learn one way to watch wildlife safely without feeding it.',['Mule deer','Javelina','A desert bird']],
+['A famous red-rock landmark','Cathedral Rock is one of Sedona’s best-known formations and a favorite subject for family photos.','Who should take the first family red-rock picture?','Choose a silly pose for your first Sedona family photo.',['A jumping photo','A silly face photo','A everyone-together photo']],
+['A creek in the desert','Oak Creek winds through the Sedona area, bringing water and greenery among the red rocks.','Would you rather spend time by the creek or at a mountain viewpoint?','Pack a small day bag with water, hats and sunscreen.',['Creekside time','Mountain viewpoint','Both!']],
+['Arizona road-trip spirit','Arizona’s scenery changes from desert valleys to pine-covered high country and red-rock country.','What view do you think will surprise you most on the drive?','Make a road-trip spotting list: cactus, mountains, red rocks and a big Arizona sky.',['Cactus','Mountains','Red rocks']]
+];
+let index=Math.floor(Date.now()/86400000)%cards.length;
+function render(){let c=cards[index];document.getElementById('factTitle').textContent=c[0];document.getElementById('fact').textContent=c[1];document.getElementById('question').textContent=c[2];document.getElementById('challenge').textContent=c[3];document.getElementById('answers').innerHTML=c[4].map((a,i)=>`<label><input type="radio" name="answer" value="${a.replace(/"/g,'&quot;')}" ${i===0?'checked':''}> ${a}</label>`).join('')}
+function showAnother(){index=(index+1)%cards.length;render()}
+function saveAnswer(){let chosen=document.querySelector('input[name="answer"]:checked');if(!chosen){document.getElementById('saved').textContent='Choose an answer first!';return}let person=document.getElementById('person').value;document.getElementById('saved').textContent=person+' chose: '+chosen.value+' ❤️';}
+async function sharePage(){if(navigator.share){try{await navigator.share({title:'Willey Family Sedona Countdown',text:'Join our countdown to Sedona, Arizona, to see Nana & Papa!',url:location.href})}catch(e){}}else if(navigator.clipboard&&location.href.startsWith('http')){await navigator.clipboard.writeText(location.href);alert('Page link copied!')}else{alert('After this page is hosted online, copy its web address and send it to the family. Sharing this downloaded file alone does not create a public live link.')}} 
+tick();render();setInterval(tick,1000);
+</script></body></html>
