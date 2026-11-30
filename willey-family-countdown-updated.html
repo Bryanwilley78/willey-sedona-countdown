@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7b3928">
+<title>Willey Family Christmas & Noah Homecoming Countdown</title>
+<style>
+:root{--ink:#2e211b;--cream:#fff7e9;--rust:#8e432e;--gold:#f4c477;--sand:#ead2ad}
+*{box-sizing:border-box}
+body{margin:0;background:#261b17;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.hero{min-height:100vh;padding:26px 16px 42px;background:linear-gradient(180deg,rgba(25,16,12,.28),rgba(25,16,12,.9)),url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1800&q=85') center/cover fixed}
+main{max-width:780px;margin:auto}
+.kicker{text-align:center;color:#ffe0ac;font-weight:800;letter-spacing:.2em;font-size:.76rem}
+h1{text-align:center;color:#fff2dc;text-transform:uppercase;font-size:clamp(2rem,8vw,4.2rem);line-height:.98;margin:12px 0;text-shadow:0 4px 18px #24100b}
+.subtitle{text-align:center;color:#fff2dc;line-height:1.6;margin:12px 0 24px}
+.panel{background:var(--cream);border-radius:17px;padding:19px;margin:14px 0;box-shadow:0 8px 24px #160d0a55}
+.panel h2{color:var(--rust);font-size:1.22rem;margin:7px 0}
+.panel p{line-height:1.55;margin:0}
+.tag{font-size:.68rem;letter-spacing:.1em;font-weight:900;color:#88432d}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px auto 12px}
+.tile{background:#241914ef;color:#fff4df;border:1px solid #f4d7ac66;border-radius:14px;text-align:center;padding:15px 4px}
+.num{font-size:clamp(1.8rem,7vw,3.1rem);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.unit{font-size:.65rem;letter-spacing:.12em;margin-top:7px}
+.count-card{background:#fff7e9eF;border:1px solid #f4d7ac;border-radius:17px;padding:15px;margin:14px 0}
+.count-card h2{text-align:center;color:#88432d;margin:5px 0}
+.count-card .date{text-align:center;color:#65412e;font-weight:700;margin:0 0 8px}
+.arrival{display:none;text-align:center;background:linear-gradient(135deg,#7e1f25,#145b38);color:#fff7e9;border:2px solid #f4c477;border-radius:20px;padding:25px;margin:18px 0;box-shadow:0 10px 30px #160d0a66}
+.arrival h2{font-size:2rem;margin:5px 0 10px}
+.arrival p{line-height:1.6}
+ul{padding-left:22px;line-height:1.9;margin:8px 0 0}
+.checklist li{list-style:none;margin-left:-22px}
+.checklist input{accent-color:#984b32;margin-right:8px}
+label{font-weight:750;display:block;margin:12px 0 6px}
+select{width:100%;padding:12px;border:1px solid #cdb99d;border-radius:10px;background:white;font:inherit}
+.options{display:grid;gap:8px;margin-top:10px}
+.options label{font-weight:500;margin:0;background:#f4e6d1;padding:10px;border-radius:10px}
+.options input{margin-right:8px}
+button{border:0;border-radius:30px;background:var(--rust);color:white;font-weight:800;font-size:1rem;padding:13px 18px;cursor:pointer}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0}
+.actions button+button{background:#f2c77e;color:#38271d}
+#saved{margin-top:10px;color:#39603a;font-weight:700}
+.note{text-align:center;color:#ffe6c4;font-size:.83rem;line-height:1.5;margin-top:22px}
+.scoreboard{width:100%;border-collapse:collapse;margin-top:10px}
+.scoreboard th,.scoreboard td{padding:9px 7px;text-align:left;border-bottom:1px solid #e4d1b5}
+.scoreboard th{color:#88432d}
+.scoreboard td:last-child,.scoreboard th:last-child{text-align:right;font-weight:800}
+.score-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.score-actions button{font-size:.86rem;padding:10px 13px}
+.secondary{background:#ead2ad;color:#38271d!important}
+.source-list{font-size:.85rem;line-height:1.7;overflow-wrap:anywhere}
+.source-list a{color:#88432d}
+.small-note{font-size:.8rem;color:#765b46;margin-top:8px}
+@media(max-width:430px){.hero{background-attachment:scroll}.tile{padding:13px 2px}.unit{font-size:.56rem}}
+</style>
+</head>
+<body>
+<div class="hero"><main>
+<div class="kicker">THE WILLEY FAMILY ADVENTURE</div>
+<h1>Christmas, Sedona<br>&amp; Noah's Homecoming</h1>
+<div class="subtitle">🎄 Counting down to family time with Nana &amp; Papa — and welcoming Noah home! ❤️</div>
+
+<section class="count-card">
+  <div class="tag">🏜️ FAMILY CHRISTMAS ROAD TRIP</div>
+  <h2>Countdown to Sedona, Arizona</h2>
+  <p class="date">Departing December 18, 2026 • To see Nana &amp; Papa</p>
+  <div class="countdown" aria-live="polite">
+    <div class="tile"><div class="num" id="sedonaDays">--</div><div class="unit">DAYS</div></div>
+    <div class="tile"><div class="num" id="sedonaHours">--</div><div class="unit">HOURS</div></div>
+    <div class="tile"><div class="num" id="sedonaMinutes">--</div><div class="unit">MINUTES</div></div>
+    <div class="tile"><div class="num" id="sedonaSeconds">--</div><div class="unit">SECONDS</div></div>
+  </div>
+  <div class="arrival" id="sedonaArrival"><div style="font-size:2.4rem">🎄🎉🏜️❤️</div><h2>WE MADE IT TO SEDONA!</h2><p>Nana &amp; Papa, we're here! Time for hugs, Christmas, adventures and making memories together.</p></div>
+</section>
+
+<section class="count-card">
+  <div class="tag">🇺🇸 WELCOME HOME, DEFENDER!</div>
+  <h2>Countdown to Noah Coming Home</h2>
+  <p class="date">December 23, 2026 • Air Force Security Forces school complete!</p>
+  <div class="countdown" aria-live="polite">
+    <div class="tile"><div class="num" id="noahDays">--</div><div class="unit">DAYS</div></div>
+    <div class="tile"><div class="num" id="noahHours">--</div><div class="unit">HOURS</div></div>
+    <div class="tile"><div class="num" id="noahMinutes">--</div><div class="unit">MINUTES</div></div>
+    <div class="tile"><div class="num" id="noahSeconds">--</div><div class="unit">SECONDS</div></div>
+  </div>
+  <div class="arrival" id="noahArrival"><div style="font-size:2.4rem">🇺🇸🎉❤️</div><h2>NOAH IS HOME!</h2><p>Welcome home, Noah! We're proud of you and can't wait to celebrate everything you've accomplished. Once a Defender, always a Defender!</p></div>
+</section>
+
+<section class="panel"><div class="tag">✨ TODAY'S FUN FACT</div><h2 id="factTitle"></h2><p id="fact"></p></section>
+
+<section class="panel">
+  <div class="tag">❤️ FAMILY QUESTION OF THE DAY</div>
+  <h2>Everyone gets a turn — including Nana &amp; Papa!</h2>
+  <p id="question"></p>
+  <label for="person">Who's answering?</label>
+  <select id="person">
+    <option>Bryan</option><option>Jenny</option><option>Noah</option><option>Owen</option><option>Eli</option><option>Nana</option><option>Papa</option>
+  </select>
+  <div class="options" id="answers"></div>
+  <button style="margin-top:12px;width:100%" onclick="saveAnswer()">Save my answer (+1 family point)</button>
+  <div id="saved" aria-live="polite"></div>
+</section>
+
+<section class="panel"><div class="tag">🚙 TODAY'S FAMILY CHALLENGE</div><h2>A little mission for everyone</h2><p id="challenge"></p></section>
+
+<section class="panel">
+  <div class="tag">🏆 FAMILY LEADERBOARD</div><h2>Who's earning the points?</h2>
+  <p>Answer a daily question or finish a challenge to earn a point. Scores are saved on this device.</p>
+  <table class="scoreboard"><thead><tr><th>Family member</th><th>Points</th></tr></thead><tbody id="scores"></tbody></table>
+  <div class="score-actions"><button onclick="awardPoint()">Award 1 point</button><button class="secondary" onclick="resetScores()">Reset scores</button></div>
+  <p class="small-note">Scores are stored separately on each phone or browser; they do not automatically sync between family members.</p>
+</section>
+
+<section class="panel"><div class="tag">🏜️ OUR SEDONA BUCKET LIST</div><h2>Things to do together</h2><ul class="checklist">
+<li><label><input type="checkbox">See Cathedral Rock</label></li>
+<li><label><input type="checkbox">Visit Bell Rock</label></li>
+<li><label><input type="checkbox">Explore Oak Creek Canyon</label></li>
+<li><label><input type="checkbox">Take a family Christmas picture</label></li>
+<li><label><input type="checkbox">Make special memories with Nana &amp; Papa</label></li>
+<li><label><input type="checkbox">Celebrate Noah's homecoming!</label></li>
+</ul></section>
+
+<div class="actions"><button onclick="showAnother()">Show another fact &amp; question</button><button onclick="sharePage()">Share this page</button></div>
+<section class="panel">
+  <div class="tag">📚 WANT TO LEARN MORE?</div><h2>Official Air Force &amp; Security Forces resources</h2>
+  <ul class="source-list">
+    <li><a href="https://www.airforce.com/careers/law-and-order/security-forces" target="_blank" rel="noopener">U.S. Air Force — Security Forces career field</a></li>
+    <li><a href="https://www.af.mil/About-Us/Fact-Sheets/Article/104599/security-forces-3p0x1/" target="_blank" rel="noopener">Air Force fact sheet — Security Forces (3P0X1)</a></li>
+    <li><a href="https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/3439407/defenders-of-the-force-security-forces/" target="_blank" rel="noopener">National Museum of the U.S. Air Force — Defenders of the Force</a></li>
+    <li><a href="https://www.af.mil/About-Us/Air-Force-Security-Forces/" target="_blank" rel="noopener">U.S. Air Force — Mission and heritage</a></li>
+  </ul>
+</section>
+<div class="note">🎄 Family time • Red rock views • Christmas memories • Noah's homecoming<br><strong>NANA &amp; PAPA, HERE WE COME! — NOAH, WE'RE SO PROUD OF YOU! ❤️🇺🇸</strong></div>
+</main></div>
+
+<script>
+const family=['Bryan','Jenny','Noah','Owen','Eli','Nana','Papa'];
+const events=[
+  {date:new Date(2026,11,18,0,0,0),prefix:'sedona',arrival:'sedonaArrival',title:'Sedona'},
+  {date:new Date(2026,11,23,0,0,0),prefix:'noah',arrival:'noahArrival',title:'Noah'}
+];
+function updateCountdown(event){
+  const remaining=event.date-new Date();
+  const arrived=remaining<=0;
+  let ms=Math.max(0,remaining);
+  const d=Math.floor(ms/86400000); ms%=86400000;
+  const h=Math.floor(ms/3600000); ms%=3600000;
+  const m=Math.floor(ms/60000); const s=Math.floor(ms/1000)%60;
+  document.getElementById(event.prefix+'Days').textContent=d;
+  document.getElementById(event.prefix+'Hours').textContent=String(h).padStart(2,'0');
+  document.getElementById(event.prefix+'Minutes').textContent=String(m).padStart(2,'0');
+  document.getElementById(event.prefix+'Seconds').textContent=String(s).padStart(2,'0');
+  document.getElementById(event.arrival).style.display=arrived?'block':'none';
+}
+function tick(){events.forEach(updateCountdown)}
+
+const cards=[
+ ['Arizona red rocks','Sedona’s famous red color comes largely from iron oxide in the sandstone — nature’s version of rust.','If you could name a red-rock formation, what would you call it?','Everyone picks one Christmas song and one road-trip song for the family playlist.',['Name a rock formation','Pick a favorite trail','Choose a road-trip song']],
+ ['A sky full of stars','Sedona is known for dark-sky stargazing. On a clear night, you can see a beautiful sky away from city lights.','What constellation would you like to find together?','Look up one constellation everyone wants to spot.',['Orion','The Big Dipper','Cassiopeia']],
+ ['Desert neighbors','The high-desert country around Sedona is home to mule deer, javelina, rabbits and many kinds of birds.','Which Arizona animal would you be most excited to see?','Learn one way to watch wildlife safely without feeding it.',['Mule deer','Javelina','A desert bird']],
+ ['The Air Force mission','The U.S. Air Force describes its mission as “to fly, fight, and win…airpower anytime, anywhere.”','Which part of the Air Force mission sounds most interesting to you?','Ask Noah what part of his Air Force training he is most proud of.',['Fly','Fight','Win']],
+ ['Five core airpower functions','The Air Force identifies five core functions: air superiority, global strike, rapid global mobility, intelligence, surveillance and reconnaissance, and command and control.','Which of those five functions would you like to learn more about?','Have everyone pick one function and explain what they think it means.',['Air superiority','Rapid global mobility','Intelligence, surveillance & reconnaissance']],
+ ['A separate service','The U.S. Air Force became a separate military service on September 18, 1947.','What year do you think the Air Force became its own service?','See who can remember the date: September 18, 1947.',['1947','1955','1965']],
+ ['Defenders protect the mission','Security Forces Airmen — often called Defenders — help protect people, aircraft, weapons, equipment and installations.','Why do you think protecting an air base is important to the whole Air Force mission?','Ask Noah what being a Defender means to him.',['Protect people','Protect resources','Both are important']],
+ ['More than the gate','Security Forces work includes law enforcement, installation defense, patrols, protecting resources and responding to incidents — not just checking IDs at the gate.','Which Security Forces responsibility surprised you the most?','Each person names one quality they think a good Defender needs.',['Good judgment','Teamwork','Discipline']],
+ ['Four-legged Defenders','Some Security Forces Airmen work with military working dogs. These teams can support patrols and help detect explosives or drugs.','If you could meet a military working dog, what would you ask its handler?','Look up the role of military working dog teams together.',['How do they train?','What jobs do they do?','How do they work with handlers?']],
+ ['The blue beret','The Security Forces blue beret is a recognizable symbol of the career field. The falcon and crossed runways represent force protection and Air Force bases.','What do you think a uniform or beret symbolizes to the people who wear it?','Ask Noah about the traditions and symbols he learned during training.',['Team identity','Service and responsibility','Tradition']],
+ ['Training for many missions','Security Forces training supports law enforcement, installation defense and readiness for different missions. Specific duties can vary by assignment.','What is one skill you think Noah worked hardest to learn?','Give Noah a family shout-out for completing his school.',['Confidence','Teamwork','Staying calm under pressure']],
+ ['Nana & Papa know best','A family road trip is better when every generation gets to share a story.','Nana and Papa: what is one Christmas memory you hope the family makes this year?','Let Nana and Papa choose the next family question.',['A funny memory','A favorite tradition','A new adventure']],
+ ['Noah's homecoming','December 23 is a big family day: Noah is coming home after Security Forces school.','What is the first thing we should do together when Noah gets home?','Everyone shares one thing they are proud of Noah for.',['Big family hug','Favorite meal','Take a family photo']]
+];
+let index=Math.floor(Date.now()/86400000)%cards.length;
+function render(){
+ const c=cards[index];
+ document.getElementById('factTitle').textContent=c[0];
+ document.getElementById('fact').textContent=c[1];
+ document.getElementById('question').textContent=c[2];
+ document.getElementById('challenge').textContent=c[3];
+ document.getElementById('answers').innerHTML=c[4].map((a,i)=>`<label><input type="radio" name="answer" value="${a.replace(/"/g,'&quot;')}" ${i===0?'checked':''}> ${a}</label>`).join('');
+ document.getElementById('saved').textContent='';
+}
+function showAnother(){index=(index+1)%cards.length;render()}
+let scores={};
+try{scores=JSON.parse(localStorage.getItem('sedonaFamilyScores')||'{}')}catch(e){scores={}}
+family.forEach(n=>{if(typeof scores[n]!=='number')scores[n]=0});
+function drawScores(){document.getElementById('scores').innerHTML=family.map(n=>`<tr><td>${n}</td><td>${scores[n]}</td></tr>`).join('')}
+function saveScores(){try{localStorage.setItem('sedonaFamilyScores',JSON.stringify(scores))}catch(e){}drawScores()}
+function saveAnswer(){
+ const chosen=document.querySelector('input[name="answer"]:checked');
+ if(!chosen){document.getElementById('saved').textContent='Choose an answer first!';return}
+ const person=document.getElementById('person').value;
+ scores[person]++;saveScores();
+ document.getElementById('saved').textContent=person+' chose: '+chosen.value+' ❤️ +1 point!';
+}
+function awardPoint(){const person=document.getElementById('person').value;scores[person]++;saveScores();document.getElementById('saved').textContent=person+' earned a point! 🎉'}
+function resetScores(){if(confirm('Reset all family scores on this device?')){family.forEach(n=>scores[n]=0);saveScores()}}
+async function sharePage(){
+ if(navigator.share){try{await navigator.share({title:'Willey Family Christmas & Noah Homecoming Countdown',text:'Join our family countdown to Sedona and Noah coming home!',url:location.href})}catch(e){}}
+ else if(navigator.clipboard&&location.href.startsWith('http')){await navigator.clipboard.writeText(location.href);alert('Page link copied!')}
+ else{alert('Copy this page address from your browser and send it to the family.')}
+}
+tick();render();drawScores();setInterval(tick,1000);
+</script>
+</body>
+</html>
