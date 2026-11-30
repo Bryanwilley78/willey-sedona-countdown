@@ -1,69 +1,308 @@
-<!DOCTYPE html><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#202b25">
-<meta name="description" content="The Willey family Christmas countdown, Sedona adventure, and Noah's homecoming.">
+<meta name="description" content="The Willey Family Christmas countdown, Sedona adventure, and Noah's homecoming.">
 <title>The Willey Family Christmas</title>
+
 <style>
-:root{--forest:#202b25;--green:#314b3b;--deep:#263a2e;--cream:#fff7e9;--gold:#ffe0ac;--rust:#a74732;--ink:#292b27;--muted:#e9e2d2;--line:#d7cdbb}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--forest);color:var(--cream);font-family:Arial,sans-serif;line-height:1.55}
-.hero{min-height:100vh;padding:24px 14px 48px}
-main{max-width:760px;margin:auto}
-header{text-align:center;padding:18px 8px 12px}
-h1{color:var(--gold);font-size:clamp(1.8rem,6vw,2.55rem);line-height:1.15;margin:8px 0}
-.subtitle{font-size:1.05rem;margin:8px auto 18px;max-width:560px}
-.intro{color:#f3e7d3;margin:0 auto 10px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 22px}
-nav a{color:var(--cream);text-decoration:none;border:1px solid #6d806f;border-radius:30px;padding:7px 12px;font-size:.88rem}
-.count{background:var(--green);border:1px solid #49634f;color:white;border-radius:22px;padding:22px 16px;text-align:center;margin:16px 0;box-shadow:0 8px 24px #0002}
-.tag{letter-spacing:2px;font-size:.78rem;color:var(--gold);font-weight:bold}
-.number{font-size:clamp(2.2rem,9vw,3.5rem);font-weight:bold;margin:8px 0}
-.date{margin:0 0 12px;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:590px;margin:14px auto}
-.unit{background:var(--deep);padding:12px 4px;border-radius:12px}
-.unit strong{display:block;font-size:clamp(1.25rem,5vw,1.8rem)}
-.unit span{font-size:.78rem}
-.count-note{font-size:1.12rem;margin:16px 0 2px}
-.panel{background:var(--cream);color:var(--ink);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 24px #0002}
-.panel h2{margin:0 0 10px;color:#36513e;font-size:1.35rem}
-.panel p:first-of-type{margin-top:6px}
-.fact{background:var(--muted);padding:14px;border-radius:12px;line-height:1.6}
-.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-button{border:0;border-radius:12px;padding:12px 16px;background:var(--rust);color:white;font-weight:bold;font-size:1rem;cursor:pointer}
-button.secondary{background:#36513e}
-button.light{background:#e4d8c5;color:var(--ink)}
-button:active{transform:scale(.98)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d38c43;outline-offset:2px}
-input,textarea{width:100%;padding:12px;border:1px solid #b9ad99;border-radius:10px;font:inherit;margin:7px 0;background:white;color:var(--ink)}
-textarea{resize:vertical}
-.small{font-size:.85rem;opacity:.82}
-.status{min-height:1.4em;font-weight:bold;color:#36513e}
-.saved-list{padding-left:20px}
-.saved-list li{margin:8px 0;overflow-wrap:anywhere}
-.memory-actions{display:flex;gap:8px;flex-wrap:wrap}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini-card{background:#f0e8d9;border-radius:12px;padding:14px;overflow:hidden}
-.mini-card h3{margin:0 0 5px;color:#36513e}
-.family-photo{display:block;width:100%;height:250px;object-fit:cover;object-position:center;border-radius:10px;margin:8px 0}
-.music-panel{text-align:center}
-.music-panel audio{width:100%;max-width:420px;margin-top:12px}
-.footer{text-align:center;color:#e9ddc9;padding:14px 0 0}
-.pill{display:inline-block;background:#e8ddc9;color:#36513e;border-radius:20px;padding:4px 10px;font-size:.82rem;font-weight:bold}
-@media(max-width:440px){.grid{gap:5px}.unit{padding:10px 2px}.panel{padding:17px}.two-col{grid-template-columns:1fr}nav a{font-size:.82rem}.family-photo{height:auto;max-height:360px;object-fit:contain;background:#e4d8c5}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root {
+  --forest:#202b25;
+  --green:#314b3b;
+  --deep:#263a2e;
+  --cream:#fff7e9;
+  --gold:#ffe0ac;
+  --rust:#a74732;
+  --ink:#292b27;
+  --muted:#e9e2d2;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--forest);
+  color:var(--cream);
+  font-family:Arial,sans-serif;
+  line-height:1.55;
+}
+
+.hero {
+  min-height:100vh;
+  padding:24px 14px 48px;
+}
+
+main {
+  max-width:760px;
+  margin:auto;
+}
+
+header {
+  text-align:center;
+  padding:18px 8px 12px;
+}
+
+h1 {
+  color:var(--gold);
+  font-size:clamp(1.8rem,6vw,2.55rem);
+  line-height:1.15;
+  margin:8px 0;
+}
+
+.subtitle {
+  font-size:1.05rem;
+  margin:8px auto 18px;
+  max-width:560px;
+}
+
+.intro { color:#f3e7d3; }
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin:14px 0 22px;
+}
+
+nav a {
+  color:var(--cream);
+  text-decoration:none;
+  border:1px solid #6d806f;
+  border-radius:30px;
+  padding:7px 12px;
+  font-size:.88rem;
+}
+
+.count {
+  background:var(--green);
+  border:1px solid #49634f;
+  color:white;
+  border-radius:22px;
+  padding:22px 16px;
+  text-align:center;
+  margin:16px 0;
+  box-shadow:0 8px 24px #0002;
+}
+
+.tag {
+  letter-spacing:2px;
+  font-size:.78rem;
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.number {
+  font-size:clamp(2.2rem,9vw,3.5rem);
+  font-weight:bold;
+  margin:8px 0;
+}
+
+.date { margin:0 0 12px; }
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  max-width:590px;
+  margin:14px auto;
+}
+
+.unit {
+  background:var(--deep);
+  padding:12px 4px;
+  border-radius:12px;
+}
+
+.unit strong {
+  display:block;
+  font-size:clamp(1.25rem,5vw,1.8rem);
+}
+
+.unit span { font-size:.78rem; }
+
+.count-note {
+  font-size:1.12rem;
+  margin:16px 0 2px;
+}
+
+.panel {
+  background:var(--cream);
+  color:var(--ink);
+  border-radius:18px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 8px 24px #0002;
+}
+
+.panel h2 {
+  margin:0 0 10px;
+  color:#36513e;
+  font-size:1.35rem;
+}
+
+.fact {
+  background:var(--muted);
+  padding:14px;
+  border-radius:12px;
+  line-height:1.6;
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:12px;
+}
+
+button {
+  border:0;
+  border-radius:12px;
+  padding:12px 16px;
+  background:var(--rust);
+  color:white;
+  font-weight:bold;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+button.secondary { background:#36513e; }
+
+button.light {
+  background:#e4d8c5;
+  color:var(--ink);
+}
+
+button:active { transform:scale(.98); }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline:3px solid #d38c43;
+  outline-offset:2px;
+}
+
+input,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #b9ad99;
+  border-radius:10px;
+  font:inherit;
+  margin:7px 0;
+  background:white;
+  color:var(--ink);
+}
+
+textarea { resize:vertical; }
+
+.small {
+  font-size:.85rem;
+  opacity:.82;
+}
+
+.status {
+  min-height:1.4em;
+  font-weight:bold;
+  color:#36513e;
+}
+
+.saved-list { padding-left:20px; }
+
+.saved-list li {
+  margin:8px 0;
+  overflow-wrap:anywhere;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.mini-card {
+  background:#f0e8d9;
+  border-radius:12px;
+  padding:14px;
+  overflow:hidden;
+}
+
+.mini-card h3 {
+  margin:0 0 5px;
+  color:#36513e;
+}
+
+.family-photo {
+  display:block;
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  object-position:center;
+  border-radius:10px;
+  margin:8px 0;
+}
+
+.music-panel { text-align:center; }
+
+.music-panel audio {
+  width:100%;
+  max-width:420px;
+  margin-top:12px;
+}
+
+.footer {
+  text-align:center;
+  color:#e9ddc9;
+  padding:14px 0 0;
+}
+
+.pill {
+  display:inline-block;
+  background:#e8ddc9;
+  color:#36513e;
+  border-radius:20px;
+  padding:4px 10px;
+  font-size:.82rem;
+  font-weight:bold;
+}
+
+@media(max-width:440px) {
+  .grid { gap:5px; }
+  .unit { padding:10px 2px; }
+  .panel { padding:17px; }
+  .two-col { grid-template-columns:1fr; }
+  nav a { font-size:.82rem; }
+  .family-photo {
+    height:auto;
+    max-height:360px;
+    object-fit:contain;
+    background:#e4d8c5;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  * { transition:none!important; }
+}
 </style>
 </head>
+
 <body>
-<div class="hero"><main>
+<div class="hero">
+<main>
+
 <header>
   <div class="pill">A Willey Family Christmas • 2026</div>
   <h1>🎄 The Willey Family Christmas 🎄</h1>
   <p class="subtitle">One family. Two special countdowns. A whole lot of memories!</p>
-  <p class="intro">A little place for our Sedona adventure, Noah's homecoming, and all the memories we'll make together.</p>
+  <p class="intro">
+    A little place for our Sedona adventure, Noah's homecoming,
+    and all the memories we'll make together.
+  </p>
 </header>
 
 <nav aria-label="Page sections">
@@ -72,19 +311,35 @@ textarea{resize:vertical}
   <a href="#family">Family questions</a>
   <a href="#trivia">Trivia</a>
   <a href="#memories">Memories</a>
+  <a href="#music">Music</a>
 </nav>
 
+<!-- CHRISTMAS MUSIC -->
 <section class="panel music-panel" id="music">
   <h2>🎵 Christmas Music</h2>
-  <p>Enjoy a little Christmas music while we count down to our family adventure.</p>
-  <button type="button" id="musicButton">▶ Play Christmas Music</button>
-  <audio id="christmasMusic" src="silent-nights.mp3" loop preload="none" controls>
+  <p>Enjoy a little Christmas music while we count down!</p>
+
+  <button type="button" id="musicButton">
+    ▶ Play Christmas Music
+  </button>
+
+  <audio id="christmasMusic"
+         src="silent-nights.mp3"
+         loop
+         preload="auto"
+         controls>
     Your browser does not support audio playback.
   </audio>
-  <p class="small">Music may need one tap to start because some browsers block automatic playback.</p>
+
+  <p class="small">
+    Music attempts to start automatically.
+    If your browser blocks it, tap Play.
+  </p>
 </section>
 
+<!-- COUNTDOWNS -->
 <section id="countdowns" aria-label="Family countdowns">
+
   <div class="count">
     <div class="tag">OUR SEDONA CHRISTMAS ADVENTURE</div>
     <div class="number" id="sedonaStatus">Loading...</div>
@@ -92,6 +347,7 @@ textarea{resize:vertical}
     <div class="grid" id="sedonaClock" aria-live="polite"></div>
     <p class="count-note">Arizona, here we come! ❤️</p>
   </div>
+
   <div class="count">
     <div class="tag">NOAH IS COMING HOME!</div>
     <div class="number" id="noahStatus">Loading...</div>
@@ -99,139 +355,297 @@ textarea{resize:vertical}
     <div class="grid" id="noahClock" aria-live="polite"></div>
     <p class="count-note">Welcome home, Noah! 🇺🇸</p>
   </div>
+
 </section>
 
+<!-- FAMILY ADVENTURE -->
 <section class="panel" id="adventure">
   <h2>❤️ Our Family Adventure</h2>
-  <p>This Christmas we're making memories in beautiful Sedona, Arizona, and getting to spend special time with Nana and Papa!</p>
-  <p>And we're celebrating Noah finishing Air Force Security Forces training and coming home. That's a Christmas memory we'll never forget.</p>
+
+  <p>
+    This Christmas we're making memories in beautiful Sedona,
+    Arizona, and getting to spend special time with Nana and Papa!
+  </p>
+
+  <p>
+    And we're celebrating Noah finishing Air Force Security Forces
+    training and coming home. That's a Christmas memory we'll never forget.
+  </p>
+
   <div class="two-col">
+
     <div class="mini-card">
       <h3>🏜️ Sedona &amp; Nana and Papa</h3>
-      <img class="family-photo" src="nana-papa.jpg" alt="Nana and Papa together" loading="lazy">
-      <p>Red rocks, Arizona skies, family time, and a Christmas adventure together. We can't wait to make more memories with you!</p>
+
+      <img class="family-photo"
+           src="nana-papa.jpg"
+           alt="Nana and Papa together">
+
+      <p>
+        Red rocks, Arizona skies, family time, and a Christmas
+        adventure together. We can't wait to make more memories!
+      </p>
     </div>
+
     <div class="mini-card">
       <h3>🇺🇸 Noah's Homecoming</h3>
-      <img class="family-photo" src="noah.jpg" alt="Noah during Air Force training" loading="lazy">
-      <p>A very special welcome home as Noah begins the next chapter of his Air Force career. We are so proud of you!</p>
+
+      <img class="family-photo"
+           src="noah.jpg"
+           alt="Noah during Air Force training">
+
+      <p>
+        A very special welcome home as Noah begins the next
+        chapter of his Air Force career. We are so proud of you!
+      </p>
     </div>
+
   </div>
 </section>
 
+<!-- AIR FORCE FACTS -->
 <section class="panel" id="airforce">
   <h2>🛡️ Air Force Security Forces Corner</h2>
-  <div class="fact" id="fact" aria-live="polite">Security Forces are responsible for protecting Air Force bases and personnel.</div>
-  <div class="actions"><button type="button" onclick="newFact()">Next Air Force Fun Fact</button></div>
+
+  <div class="fact" id="fact">
+    Security Forces are responsible for protecting Air Force bases and personnel.
+  </div>
+
+  <div class="actions">
+    <button type="button" onclick="newFact()">
+      Next Air Force Fun Fact
+    </button>
+  </div>
 </section>
 
+<!-- FAMILY QUESTIONS -->
 <section class="panel" id="family">
   <h2>🎯 Daily Family Question</h2>
-  <p id="question" aria-live="polite">Loading today's question...</p>
+
+  <p id="question" aria-live="polite"></p>
+
   <p><strong>Everybody gets a turn, including Nana and Papa!</strong></p>
+
   <label for="who"><strong>Who is answering?</strong></label>
   <input id="who" maxlength="50" placeholder="Noah, Nana, Papa, etc.">
+
   <label for="answer"><strong>Your answer</strong></label>
-  <textarea id="answer" rows="3" maxlength="1200" placeholder="Enter your family's answer here..."></textarea>
+  <textarea id="answer" rows="3" maxlength="1200"
+    placeholder="Enter your family's answer here..."></textarea>
+
   <div class="actions">
-    <button type="button" onclick="saveAnswer()">Save Answer on This Device</button>
+    <button type="button" onclick="saveAnswer()">Save Answer</button>
     <button class="secondary" type="button" onclick="shareAnswer()">Share Answer</button>
     <button class="light" type="button" onclick="nextQuestion()">Next Question</button>
   </div>
+
   <p id="saved" class="status" role="status" aria-live="polite"></p>
-  <p class="small">Saved answers stay in this browser on this device. Use Share Answer to send an answer to the family. They won't automatically appear on everyone else's phones.</p>
+
+  <p class="small">
+    Answers are saved on this device. Use Share Answer to send them
+    to the family.
+  </p>
 </section>
 
+<!-- FAMILY CHALLENGE -->
 <section class="panel" id="challenge">
   <h2>🎁 Today's Family Christmas Challenge</h2>
-  <div class="fact" id="dailyChallenge" aria-live="polite">Take a family photo and share one thing you're grateful for.</div>
-  <p class="small">A little something fun for everyone to do together.</p>
-  <div class="actions"><button type="button" onclick="nextChallenge()">Give Us Another Challenge</button></div>
-</section>
 
-<section class="panel" id="trivia">
-  <h2>🎄 Christmas Family Trivia</h2>
-  <p id="triviaQuestion" aria-live="polite">What is traditionally placed at the top of a Christmas tree?</p>
-  <p id="triviaAnswer" class="fact" hidden></p>
+  <div class="fact" id="dailyChallenge"></div>
+
+  <p class="small">A little something fun for everyone to do together.</p>
+
   <div class="actions">
-    <button type="button" onclick="showTriviaAnswer()">Reveal Answer</button>
-    <button class="light" type="button" onclick="nextTrivia()">Next Trivia Question</button>
+    <button type="button" onclick="nextChallenge()">
+      Give Us Another Challenge
+    </button>
   </div>
 </section>
 
-<section class="panel" id="sedona-facts">
-  <h2>🏜️ Sedona Fun Fact</h2>
-  <div class="fact" id="sedonaFact" aria-live="polite">Sedona is famous for its beautiful red rock formations!</div>
-  <div class="actions"><button type="button" onclick="newSedonaFact()">Another Sedona Fact</button></div>
+<!-- CHRISTMAS TRIVIA -->
+<section class="panel" id="trivia">
+  <h2>🎄 Christmas Family Trivia</h2>
+
+  <p id="triviaQuestion"></p>
+  <p id="triviaAnswer" class="fact" hidden></p>
+
+  <div class="actions">
+    <button type="button" onclick="showTriviaAnswer()">Reveal Answer</button>
+    <button class="light" type="button" onclick="nextTrivia()">Next Question</button>
+  </div>
 </section>
 
+<!-- SEDONA FACTS -->
+<section class="panel" id="sedona-facts">
+  <h2>🏜️ Sedona Fun Fact</h2>
+
+  <div class="fact" id="sedonaFact"></div>
+
+  <div class="actions">
+    <button type="button" onclick="newSedonaFact()">Another Sedona Fact</button>
+  </div>
+</section>
+
+<!-- MEMORY BOOK -->
 <section class="panel" id="memories">
   <h2>📸 Our Family Memory Book</h2>
-  <p>Add a favorite moment, funny story, or something you want to remember from this Christmas. Entries are saved on this device.</p>
+
+  <p>
+    Add a favorite moment, funny story, or something you want
+    to remember from this Christmas.
+  </p>
+
   <label for="memoryWho"><strong>Your name</strong></label>
   <input id="memoryWho" maxlength="50" placeholder="Who is adding this memory?">
+
   <label for="memoryText"><strong>Family memory</strong></label>
-  <textarea id="memoryText" rows="3" maxlength="1500" placeholder="Write a memory we don't want to forget..."></textarea>
+  <textarea id="memoryText" rows="3" maxlength="1500"
+    placeholder="Write a memory we don't want to forget..."></textarea>
+
   <div class="actions">
     <button type="button" onclick="addMemory()">Add to Memory Book</button>
     <button class="secondary" type="button" onclick="shareMemories()">Share Memory Book</button>
   </div>
+
   <p id="memoryStatus" class="status" role="status" aria-live="polite"></p>
+
   <ul id="memoryList" class="saved-list"></ul>
-  <p class="small">The memory book is stored locally in this browser. Share it to send a copy to other family members.</p>
+
+  <p class="small">
+    The memory book is stored locally in this browser.
+    Share it to send a copy to other family members.
+  </p>
 </section>
 
+<!-- NANA AND PAPA -->
 <section class="panel">
   <h2>👵👴 A Special Message for Nana &amp; Papa</h2>
+
   <p>You're part of this adventure, too!</p>
-  <p>We want your answers, stories, memories, and Christmas traditions. Noah's homecoming makes this Christmas even more special.</p>
-  <p><strong>Question of the day: What is your favorite Christmas memory with our family?</strong></p>
+
+  <p>
+    We want your answers, stories, memories, and Christmas traditions.
+    Noah's homecoming makes this Christmas even more special.
+  </p>
+
+  <p>
+    <strong>
+      What is your favorite Christmas memory with our family?
+    </strong>
+  </p>
 </section>
 
 <p class="footer">Made with ❤️ by the Willey Family</p>
-</main></div>
+
+</main>
+</div>
 
 <script>
-// Countdown dates are interpreted in each visitor's local time.
-const countdowns=[
-  {target:new Date(2026,11,18,0,0,0),status:'sedonaStatus',clock:'sedonaClock'},
-  {target:new Date(2026,11,23,0,0,0),status:'noahStatus',clock:'noahClock'}
+
+// =====================================
+// CHRISTMAS COUNTDOWNS
+// =====================================
+
+const countdowns = [
+  {
+    target:new Date(2026,11,18,0,0,0),
+    status:'sedonaStatus',
+    clock:'sedonaClock'
+  },
+  {
+    target:new Date(2026,11,23,0,0,0),
+    status:'noahStatus',
+    clock:'noahClock'
+  }
 ];
-function renderCountdown(item){
-  const diff=item.target.getTime()-Date.now();
-  const status=document.getElementById(item.status),clock=document.getElementById(item.clock);
-  if(diff<=0){
-    status.textContent='The day is here!';
-    clock.innerHTML='<div class="unit" style="grid-column:1/-1"><strong>🎉</strong><span>Make some memories!</span></div>';
+
+function renderCountdown(item) {
+
+  const diff = item.target.getTime() - Date.now();
+
+  const status = document.getElementById(item.status);
+  const clock = document.getElementById(item.clock);
+
+  if (diff <= 0) {
+    status.textContent = 'The day is here!';
+
+    clock.innerHTML =
+      '<div class="unit" style="grid-column:1/-1">' +
+      '<strong>🎉</strong><span>Make some memories!</span></div>';
+
     return;
   }
-  status.textContent='The countdown is on!';
-  const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
-  clock.innerHTML=[[days,'Days'],[hours,'Hours'],[minutes,'Minutes'],[seconds,'Seconds']].map(([n,label])=>`<div class="unit"><strong>${n}</strong><span>${label}</span></div>`).join('');
+
+  status.textContent = 'The countdown is on!';
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff % 86400000 / 3600000);
+  const minutes = Math.floor(diff % 3600000 / 60000);
+  const seconds = Math.floor(diff % 60000 / 1000);
+
+  clock.innerHTML = [
+    [days,'Days'],
+    [hours,'Hours'],
+    [minutes,'Minutes'],
+    [seconds,'Seconds']
+  ].map(([n,label]) =>
+    `<div class="unit"><strong>${n}</strong><span>${label}</span></div>`
+  ).join('');
 }
-function updateCountdowns(){countdowns.forEach(renderCountdown)}
+
+function updateCountdowns() {
+  countdowns.forEach(renderCountdown);
+}
+
 updateCountdowns();
 setInterval(updateCountdowns,1000);
 
-// Christmas music: try autoplay, but browsers may require a visitor tap.
-const music=document.getElementById('christmasMusic');
-const musicButton=document.getElementById('musicButton');
-function syncMusicButton(){musicButton.textContent=music.paused?'▶ Play Christmas Music':'⏸ Pause Christmas Music'}
-async function startMusic(){
-  try{await music.play();syncMusicButton();}
-  catch(error){syncMusicButton();}
+
+// =====================================
+// CHRISTMAS MUSIC
+// =====================================
+
+const music = document.getElementById('christmasMusic');
+const musicButton = document.getElementById('musicButton');
+
+function syncMusicButton() {
+  musicButton.textContent = music.paused
+    ? '▶ Play Christmas Music'
+    : '⏸ Pause Christmas Music';
 }
-musicButton.addEventListener('click',async()=>{
-  if(music.paused){await startMusic();}
-  else{music.pause();syncMusicButton();}
+
+async function startMusic() {
+  try {
+    await music.play();
+    syncMusicButton();
+  } catch(error) {
+    syncMusicButton();
+  }
+}
+
+musicButton.addEventListener('click',async function() {
+  if(music.paused) {
+    await startMusic();
+  } else {
+    music.pause();
+    syncMusicButton();
+  }
 });
+
 music.addEventListener('play',syncMusicButton);
 music.addEventListener('pause',syncMusicButton);
+
+// Try automatic playback when the page opens.
+// Browser restrictions may require a tap.
 window.addEventListener('load',startMusic);
 
-// Air Force facts
-const facts=[
-  'Security Forces are responsible for protecting Air Force bases and personnel.',
+
+// =====================================
+// AIR FORCE SECURITY FORCES FACTS
+// =====================================
+
+const facts = [
+  'Security Forces protect Air Force bases and personnel.',
   'Security Forces Airmen are often called Defenders.',
   'The career field includes installation security, patrols, law enforcement, and force protection.',
   'Military working dog teams support detection and security missions.',
@@ -240,11 +654,20 @@ const facts=[
   'Security Forces includes specialized teams and mission areas across the Air Force.',
   'Defenders help keep people and resources safe every day.'
 ];
-let fi=0;
-function newFact(){fi=(fi+1)%facts.length;document.getElementById('fact').textContent=facts[fi];}
 
-// Family questions
-const questions=[
+let fi = 0;
+
+function newFact() {
+  fi = (fi + 1) % facts.length;
+  document.getElementById('fact').textContent = facts[fi];
+}
+
+
+// =====================================
+// FAMILY QUESTIONS
+// =====================================
+
+const questions = [
   'What is your favorite Christmas memory?',
   'If our family could visit anywhere in the world, where would we go?',
   'What is your favorite Christmas meal?',
@@ -258,48 +681,108 @@ const questions=[
   'What is your favorite Christmas movie?',
   'What is one thing you want to do together as a family?'
 ];
-const todayIndex=Math.floor(Date.now()/86400000)%questions.length;
-let qi=todayIndex;
-function showQuestion(){document.getElementById('question').textContent=questions[qi];}
-function nextQuestion(){
-  qi=(qi+1)%questions.length;
-  showQuestion();
-  document.getElementById('answer').value='';
-  document.getElementById('saved').textContent='';
-}
-function getAnswers(){
-  try{return JSON.parse(localStorage.getItem('willeyChristmasAnswers')||'[]')}
-  catch(e){return []}
-}
-function saveAnswer(){
-  const who=document.getElementById('who').value.trim();
-  const answer=document.getElementById('answer').value.trim();
-  if(!who||!answer){document.getElementById('saved').textContent='Please enter your name and answer.';return;}
-  const entry={who,question:questions[qi],answer,created:new Date().toLocaleString()};
-  const entries=getAnswers();
-  entries.push(entry);
-  localStorage.setItem('willeyChristmasAnswers',JSON.stringify(entries));
-  document.getElementById('saved').textContent='Saved on this device! ❤️';
-  document.getElementById('answer').value='';
-}
-async function shareText(text,title){
-  if(navigator.share){
-    try{await navigator.share({title,text});return 'Share sheet opened.'}
-    catch(e){if(e.name==='AbortError')return 'Sharing cancelled.';}
-  }
-  try{await navigator.clipboard.writeText(text);return 'Copied to clipboard. Paste it into a family text!'}
-  catch(e){return 'Sharing is not available in this browser. You can select and copy the text.'}
-}
-async function shareAnswer(){
-  const who=document.getElementById('who').value.trim();
-  const answer=document.getElementById('answer').value.trim();
-  if(!who||!answer){document.getElementById('saved').textContent='Enter your name and an answer first.';return;}
-  const msg=`Willey Family Christmas Question\n${questions[qi]}\n${who}: ${answer}`;
-  document.getElementById('saved').textContent=await shareText(msg,'Family Christmas answer');
+
+let qi = Math.floor(Date.now() / 86400000) % questions.length;
+
+function showQuestion() {
+  document.getElementById('question').textContent = questions[qi];
 }
 
-// Daily family challenges
-const challenges=[
+function nextQuestion() {
+  qi = (qi + 1) % questions.length;
+  showQuestion();
+
+  document.getElementById('answer').value = '';
+  document.getElementById('saved').textContent = '';
+}
+
+function getAnswers() {
+  try {
+    return JSON.parse(localStorage.getItem('willeyChristmasAnswers') || '[]');
+  } catch(e) {
+    return [];
+  }
+}
+
+function saveAnswer() {
+
+  const who = document.getElementById('who').value.trim();
+  const answer = document.getElementById('answer').value.trim();
+
+  if(!who || !answer) {
+    document.getElementById('saved').textContent =
+      'Please enter your name and answer.';
+    return;
+  }
+
+  const entries = getAnswers();
+
+  entries.push({
+    who,
+    question:questions[qi],
+    answer,
+    created:new Date().toLocaleString()
+  });
+
+  try {
+    localStorage.setItem('willeyChristmasAnswers',JSON.stringify(entries));
+    document.getElementById('saved').textContent =
+      'Saved on this device! ❤️';
+    document.getElementById('answer').value = '';
+  } catch(e) {
+    document.getElementById('saved').textContent =
+      'Unable to save on this device.';
+  }
+}
+
+
+// =====================================
+// SHARING
+// =====================================
+
+async function shareText(text,title) {
+
+  if(navigator.share) {
+    try {
+      await navigator.share({title,text});
+      return 'Share sheet opened.';
+    } catch(e) {
+      if(e.name === 'AbortError') return 'Sharing cancelled.';
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    return 'Copied! Paste it into a family text.';
+  } catch(e) {
+    return 'Sharing is unavailable in this browser.';
+  }
+}
+
+async function shareAnswer() {
+
+  const who = document.getElementById('who').value.trim();
+  const answer = document.getElementById('answer').value.trim();
+
+  if(!who || !answer) {
+    document.getElementById('saved').textContent =
+      'Enter your name and answer first.';
+    return;
+  }
+
+  const msg =
+    `Willey Family Christmas Question\n${questions[qi]}\n${who}: ${answer}`;
+
+  document.getElementById('saved').textContent =
+    await shareText(msg,'Family Christmas answer');
+}
+
+
+// =====================================
+// DAILY FAMILY CHALLENGES
+// =====================================
+
+const challenges = [
   'Take a family photo and share one thing you are grateful for.',
   'Ask Nana or Papa to tell a favorite Christmas story from when they were young.',
   'Everybody name one thing they are excited to do in Sedona.',
@@ -309,270 +792,168 @@ const challenges=[
   'Give someone in the family a sincere Christmas compliment.',
   'Name one new tradition we should start this year.'
 ];
-let ci=Math.floor(Date.now()/86400000)%challenges.length;
-function showChallenge(){document.getElementById('dailyChallenge').textContent=challenges[ci];}
-function nextChallenge(){ci=(ci+1)%challenges.length;showChallenge();}
 
-// Christmas trivia
-const trivia=[
+let ci = Math.floor(Date.now() / 86400000) % challenges.length;
+
+function showChallenge() {
+  document.getElementById('dailyChallenge').textContent = challenges[ci];
+}
+
+function nextChallenge() {
+  ci = (ci + 1) % challenges.length;
+  showChallenge();
+}
+
+
+// =====================================
+// CHRISTMAS TRIVIA
+// =====================================
+
+const trivia = [
   ['What is traditionally placed at the top of a Christmas tree?','A star or an angel.'],
   ["What color is Rudolph's nose?",'Red!'],
   ['What plant is associated with Christmas kisses?','Mistletoe.'],
   ["How many reindeer pull Santa's sleigh in the classic story?",'Eight, or nine when Rudolph joins them!'],
   ['Which country is commonly associated with the origin of the modern Christmas tree tradition?','Germany.']
 ];
-let ti=0;
-function showTrivia(){
-  document.getElementById('triviaQuestion').textContent=trivia[ti][0];
-  const a=document.getElementById('triviaAnswer');
-  a.textContent='';
-  a.hidden=true;
-}
-function showTriviaAnswer(){
-  const a=document.getElementById('triviaAnswer');
-  a.textContent=trivia[ti][1];
-  a.hidden=false;
-}
-function nextTrivia(){ti=(ti+1)%trivia.length;showTrivia();}
 
-// Sedona facts
-const sedonaFacts=[
+let ti = 0;
+
+function showTrivia() {
+  document.getElementById('triviaQuestion').textContent = trivia[ti][0];
+
+  const answer = document.getElementById('triviaAnswer');
+  answer.textContent = '';
+  answer.hidden = true;
+}
+
+function showTriviaAnswer() {
+  const answer = document.getElementById('triviaAnswer');
+  answer.textContent = trivia[ti][1];
+  answer.hidden = false;
+}
+
+function nextTrivia() {
+  ti = (ti + 1) % trivia.length;
+  showTrivia();
+}
+
+
+// =====================================
+// SEDONA FACTS
+// =====================================
+
+const sedonaFacts = [
   'Sedona is famous for its spectacular red sandstone formations.',
   'Bell Rock is one of Sedona’s most recognizable landmarks.',
   'Sedona is surrounded by the beautiful Coconino National Forest.',
   'Oak Creek Canyon is a popular scenic drive near Sedona.',
   'Sedona is known for hiking trails and beautiful sunsets.'
 ];
-let si=0;
-function newSedonaFact(){si=(si+1)%sedonaFacts.length;document.getElementById('sedonaFact').textContent=sedonaFacts[si];}
 
-// Family memory book
-function getMemories(){
-  try{return JSON.parse(localStorage.getItem('willeyChristmasMemories')||'[]')}
-  catch(e){return []}
+let si = 0;
+
+function newSedonaFact() {
+  si = (si + 1) % sedonaFacts.length;
+  document.getElementById('sedonaFact').textContent = sedonaFacts[si];
 }
-function renderMemories(){
-  const list=document.getElementById('memoryList');
-  list.innerHTML='';
-  getMemories().forEach(m=>{
-    const li=document.createElement('li');
-    const strong=document.createElement('strong');
-    strong.textContent=m.who+' — ';
-    li.append(strong,document.createTextNode(m.text+' ('+m.created+')'));
+
+
+// =====================================
+// FAMILY MEMORY BOOK
+// =====================================
+
+function getMemories() {
+  try {
+    return JSON.parse(localStorage.getItem('willeyChristmasMemories') || '[]');
+  } catch(e) {
+    return [];
+  }
+}
+
+function renderMemories() {
+
+  const list = document.getElementById('memoryList');
+  list.innerHTML = '';
+
+  getMemories().forEach(m => {
+
+    const li = document.createElement('li');
+
+    const strong = document.createElement('strong');
+    strong.textContent = m.who + ' — ';
+
+    li.append(
+      strong,
+      document.createTextNode(m.text + ' (' + m.created + ')')
+    );
+
     list.appendChild(li);
   });
 }
-function addMemory(){
-  const who=document.getElementById('memoryWho').value.trim();
-  const textValue=document.getElementById('memoryText').value.trim();
-  const status=document.getElementById('memoryStatus');
-  if(!who||!textValue){status.textContent='Please enter your name and a memory.';return;}
-  const entries=getMemories();
-  entries.push({who,text:textValue,created:new Date().toLocaleString()});
-  localStorage.setItem('willeyChristmasMemories',JSON.stringify(entries));
-  document.getElementById('memoryText').value='';
-  status.textContent='Added to this device’s memory book! ❤️';
-  renderMemories();
+
+function addMemory() {
+
+  const who = document.getElementById('memoryWho').value.trim();
+  const textValue = document.getElementById('memoryText').value.trim();
+  const status = document.getElementById('memoryStatus');
+
+  if(!who || !textValue) {
+    status.textContent = 'Please enter your name and a memory.';
+    return;
+  }
+
+  const entries = getMemories();
+
+  entries.push({
+    who,
+    text:textValue,
+    created:new Date().toLocaleString()
+  });
+
+  try {
+    localStorage.setItem('willeyChristmasMemories',JSON.stringify(entries));
+
+    document.getElementById('memoryText').value = '';
+    status.textContent = 'Added to this device’s memory book! ❤️';
+
+    renderMemories();
+  } catch(e) {
+    status.textContent = 'Unable to save this memory on this device.';
+  }
 }
-async function shareMemories(){
-  const entries=getMemories();
-  if(!entries.length){document.getElementById('memoryStatus').textContent='Add a memory first.';return;}
-  const text='Willey Family Christmas Memory Book\n\n'+entries.map(m=>`${m.who}: ${m.text} (${m.created})`).join('\n\n');
-  document.getElementById('memoryStatus').textContent=await shareText(text,'Willey family memories');
+
+async function shareMemories() {
+
+  const entries = getMemories();
+
+  if(!entries.length) {
+    document.getElementById('memoryStatus').textContent =
+      'Add a memory first.';
+    return;
+  }
+
+  const text =
+    'Willey Family Christmas Memory Book\n\n' +
+    entries.map(m =>
+      `${m.who}: ${m.text} (${m.created})`
+    ).join('\n\n');
+
+  document.getElementById('memoryStatus').textContent =
+    await shareText(text,'Willey family memories');
 }
+
+
+// =====================================
+// INITIALIZE WEBSITE
+// =====================================
 
 showQuestion();
 showChallenge();
 showTrivia();
+newSedonaFact();
 renderMemories();
-</script>
-</body>
-</html>
 
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#202b25">
-<meta name="description" content="The Willey family Christmas countdown, Sedona adventure, and Noah's homecoming.">
-<title>The Willey Family Christmas</title>
-<style>
-:root{--forest:#202b25;--green:#314b3b;--deep:#263a2e;--cream:#fff7e9;--gold:#ffe0ac;--rust:#a74732;--ink:#292b27;--muted:#e9e2d2;--line:#d7cdbb}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--forest);color:var(--cream);font-family:Arial,sans-serif;line-height:1.55}.hero{min-height:100vh;padding:24px 14px 48px}main{max-width:760px;margin:auto}
-header{text-align:center;padding:18px 8px 12px}h1{color:var(--gold);font-size:clamp(1.8rem,6vw,2.55rem);line-height:1.15;margin:8px 0}.subtitle{font-size:1.05rem;margin:8px auto 18px;max-width:560px}.intro{color:#f3e7d3;margin:0 auto 10px}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 22px}nav a{color:var(--cream);text-decoration:none;border:1px solid #6d806f;border-radius:30px;padding:7px 12px;font-size:.88rem}
-.count{background:var(--green);border:1px solid #49634f;color:white;border-radius:22px;padding:22px 16px;text-align:center;margin:16px 0;box-shadow:0 8px 24px #0002}.tag{letter-spacing:2px;font-size:.78rem;color:var(--gold);font-weight:bold}.number{font-size:clamp(2.2rem,9vw,3.5rem);font-weight:bold;margin:8px 0}.date{margin:0 0 12px;color:#fff}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:590px;margin:14px auto}.unit{background:var(--deep);padding:12px 4px;border-radius:12px}.unit strong{display:block;font-size:clamp(1.25rem,5vw,1.8rem)}.unit span{font-size:.78rem}.count-note{font-size:1.12rem;margin:16px 0 2px}
-.panel{background:var(--cream);color:var(--ink);border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 8px 24px #0002}.panel h2{margin:0 0 10px;color:#36513e;font-size:1.35rem}.panel p:first-of-type{margin-top:6px}.fact{background:var(--muted);padding:14px;border-radius:12px;line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}button{border:0;border-radius:12px;padding:12px 16px;background:var(--rust);color:white;font-weight:bold;font-size:1rem;cursor:pointer}button.secondary{background:#36513e}button.light{background:#e4d8c5;color:var(--ink)}button:active{transform:scale(.98)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d38c43;outline-offset:2px}input,textarea{width:100%;padding:12px;border:1px solid #b9ad99;border-radius:10px;font:inherit;margin:7px 0;background:white;color:var(--ink)}textarea{resize:vertical}.small{font-size:.85rem;opacity:.82}.status{min-height:1.4em;font-weight:bold;color:#36513e}.saved-list{padding-left:20px}.saved-list li{margin:8px 0;overflow-wrap:anywhere}.memory-actions{display:flex;gap:8px;flex-wrap:wrap}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini-card{background:#f0e8d9;border-radius:12px;padding:14px}.mini-card h3{margin:0 0 5px;color:#36513e}.footer{text-align:center;color:#e9ddc9;padding:14px 0 0}.pill{display:inline-block;background:#e8ddc9;color:#36513e;border-radius:20px;padding:4px 10px;font-size:.82rem;font-weight:bold}
-@media(max-width:440px){.grid{gap:5px}.unit{padding:10px 2px}.panel{padding:17px}.two-col{grid-template-columns:1fr}nav a{font-size:.82rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
-</head>
-<body>
-<div class="hero"><main>
-<header>
-  <div class="pill">A Willey Family Christmas • 2026</div>
-  <h1>🎄 The Willey Family Christmas 🎄</h1>
-  <p class="subtitle">One family. Two special countdowns. A whole lot of memories!</p>
-  <p class="intro">A little place for our Sedona adventure, Noah's homecoming, and all the memories we'll make together.</p>
-</header>
-<nav aria-label="Page sections">
-  <a href="#countdowns">Countdowns</a><a href="#adventure">Our adventure</a><a href="#family">Family questions</a><a href="#trivia">Trivia</a><a href="#memories">Memories</a>
-</nav>
-<section id="countdowns" aria-label="Family countdowns">
-  <div class="count">
-    <div class="tag">OUR SEDONA CHRISTMAS ADVENTURE</div>
-    <div class="number" id="sedonaStatus">Loading...</div>
-    <p class="date">December 18, 2026</p>
-    <div class="grid" id="sedonaClock" aria-live="polite"></div>
-    <p class="count-note">Arizona, here we come! ❤️</p>
-  </div>
-  <div class="count">
-    <div class="tag">NOAH IS COMING HOME!</div>
-    <div class="number" id="noahStatus">Loading...</div>
-    <p class="date">December 23, 2026</p>
-    <div class="grid" id="noahClock" aria-live="polite"></div>
-    <p class="count-note">Welcome home, Noah! 🇺🇸</p>
-  </div>
-</section>
-<section class="panel" id="adventure">
-  <h2>❤️ Our Family Adventure</h2>
-  <p>This Christmas we're making memories in beautiful Sedona, Arizona, and getting to spend special time with Nana and Papa!</p>
-  <p>And we're celebrating Noah finishing Air Force Security Forces training and coming home. That's a Christmas memory we'll never forget.</p>
-  <div class="two-col">
-    <div class="mini-card"><h3>🏜️ Sedona</h3><p>Red rocks, Arizona skies, family time, and a Christmas adventure together.</p></div>
-    <div class="mini-card"><h3>🇺🇸 Noah's homecoming</h3><p>A very special welcome home as Noah begins the next chapter of his Air Force career.</p></div>
-  </div>
-</section>
-<section class="panel" id="airforce">
-  <h2>🛡️ Air Force Security Forces Corner</h2>
-  <div class="fact" id="fact" aria-live="polite">Security Forces are responsible for protecting Air Force bases and personnel.</div>
-  <div class="actions"><button type="button" onclick="newFact()">Next Air Force Fun Fact</button></div>
-</section>
-<section class="panel" id="family">
-  <h2>🎯 Daily Family Question</h2>
-  <p id="question" aria-live="polite">Loading today's question...</p>
-  <p><strong>Everybody gets a turn, including Nana and Papa!</strong></p>
-  <label for="who"><strong>Who is answering?</strong></label>
-  <input id="who" maxlength="50" placeholder="Noah, Nana, Papa, etc.">
-  <label for="answer"><strong>Your answer</strong></label>
-  <textarea id="answer" rows="3" maxlength="1200" placeholder="Enter your family's answer here..."></textarea>
-  <div class="actions"><button type="button" onclick="saveAnswer()">Save Answer on This Device</button><button class="secondary" type="button" onclick="shareAnswer()">Share Answer</button><button class="light" type="button" onclick="nextQuestion()">Next Question</button></div>
-  <p id="saved" class="status" role="status" aria-live="polite"></p>
-  <p class="small">Saved answers stay in this browser on this device. Use Share Answer to send an answer to the family. They won't automatically appear on everyone else's phones.</p>
-</section>
-<section class="panel" id="challenge">
-  <h2>🎁 Today's Family Christmas Challenge</h2>
-  <div class="fact" id="dailyChallenge" aria-live="polite">Take a family photo and share one thing you're grateful for.</div>
-  <p class="small">A little something fun for everyone to do together.</p>
-  <div class="actions"><button type="button" onclick="nextChallenge()">Give Us Another Challenge</button></div>
-</section>
-<section class="panel" id="trivia">
-  <h2>🎄 Christmas Family Trivia</h2>
-  <p id="triviaQuestion" aria-live="polite">What is traditionally placed at the top of a Christmas tree?</p>
-  <p id="triviaAnswer" class="fact" hidden></p>
-  <div class="actions"><button type="button" onclick="showTriviaAnswer()">Reveal Answer</button><button class="light" type="button" onclick="nextTrivia()">Next Trivia Question</button></div>
-</section>
-<section class="panel" id="sedona-facts">
-  <h2>🏜️ Sedona Fun Fact</h2>
-  <div class="fact" id="sedonaFact" aria-live="polite">Sedona is famous for its beautiful red rock formations!</div>
-  <div class="actions"><button type="button" onclick="newSedonaFact()">Another Sedona Fact</button></div>
-</section>
-<section class="panel" id="memories">
-  <h2>📸 Our Family Memory Book</h2>
-  <p>Add a favorite moment, funny story, or something you want to remember from this Christmas. Entries are saved on this device.</p>
-  <label for="memoryWho"><strong>Your name</strong></label><input id="memoryWho" maxlength="50" placeholder="Who is adding this memory?">
-  <label for="memoryText"><strong>Family memory</strong></label><textarea id="memoryText" rows="3" maxlength="1500" placeholder="Write a memory we don't want to forget..."></textarea>
-  <div class="actions"><button type="button" onclick="addMemory()">Add to Memory Book</button><button class="secondary" type="button" onclick="shareMemories()">Share Memory Book</button></div>
-  <p id="memoryStatus" class="status" role="status" aria-live="polite"></p>
-  <ul id="memoryList" class="saved-list"></ul>
-  <p class="small">The memory book is stored locally in this browser. Share it to send a copy to other family members.</p>
-</section>
-<section class="panel">
-  <h2>👵👴 A Special Message for Nana &amp; Papa</h2>
-  <p>You're part of this adventure, too!</p>
-  <p>We want your answers, stories, memories, and Christmas traditions. Noah's homecoming makes this Christmas even more special.</p>
-  <p><strong>Question of the day: What is your favorite Christmas memory with our family?</strong></p>
-</section>
-<p class="footer">Made with ❤️ by the Willey Family</p>
-</main></div>
-<script>
-// Dates are interpreted in each visitor's local time. The countdown reaches zero at midnight
-// at the start of the displayed date in that visitor's local time zone.
-const countdowns=[
-  {target:new Date(2026,11,18,0,0,0),status:'sedonaStatus',clock:'sedonaClock'},
-  {target:new Date(2026,11,23,0,0,0),status:'noahStatus',clock:'noahClock'}
-];
-function renderCountdown(item){
-  const diff=item.target.getTime()-Date.now();
-  const status=document.getElementById(item.status),clock=document.getElementById(item.clock);
-  if(diff<=0){status.textContent='The day is here!';clock.innerHTML='<div class="unit" style="grid-column:1/-1"><strong>🎉</strong><span>Make some memories!</span></div>';return;}
-  status.textContent='The countdown is on!';
-  const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
-  clock.innerHTML=[[days,'Days'],[hours,'Hours'],[minutes,'Minutes'],[seconds,'Seconds']].map(([n,label])=>`<div class="unit"><strong>${n}</strong><span>${label}</span></div>`).join('');
-}
-function updateCountdowns(){countdowns.forEach(renderCountdown)}updateCountdowns();setInterval(updateCountdowns,1000);
-const facts=[
-'Security Forces are responsible for protecting Air Force bases and personnel.',
-'Security Forces Airmen are often called Defenders.',
-'The career field includes installation security, patrols, law enforcement, and force protection.',
-'Military working dog teams support detection and security missions.',
-'Defenders help protect aircraft, buildings, resources, and restricted areas.',
-'Security Forces Airmen can serve at installations around the world.',
-'Security Forces includes specialized teams and mission areas across the Air Force.',
-'Defenders help keep people and resources safe every day.'
-];let fi=0;function newFact(){fi=(fi+1)%facts.length;document.getElementById('fact').textContent=facts[fi];}
-const questions=[
-'What is your favorite Christmas memory?',
-'If our family could visit anywhere in the world, where would we go?',
-'What is your favorite Christmas meal?',
-'What is one thing you are thankful for this year?',
-'What is your favorite memory with Noah?',
-'What is the funniest thing that ever happened on a family trip?',
-'What Christmas tradition should we never stop?',
-'What is your favorite thing about Nana and Papa?',
-'What are you most excited about in Sedona?',
-'What advice would you give Noah as he starts his Air Force career?',
-'What is your favorite Christmas movie?',
-'What is one thing you want to do together as a family?'
-];
-const todayIndex=Math.floor(Date.now()/86400000)%questions.length;let qi=todayIndex;
-function showQuestion(){document.getElementById('question').textContent=questions[qi];}function nextQuestion(){qi=(qi+1)%questions.length;showQuestion();document.getElementById('answer').value='';document.getElementById('saved').textContent='';}
-function getAnswers(){try{return JSON.parse(localStorage.getItem('willeyChristmasAnswers')||'[]')}catch(e){return []}}
-function saveAnswer(){const who=document.getElementById('who').value.trim(),answer=document.getElementById('answer').value.trim();if(!who||!answer){document.getElementById('saved').textContent='Please enter your name and answer.';return;}const entry={who,question:questions[qi],answer,created:new Date().toLocaleString()};const entries=getAnswers();entries.push(entry);localStorage.setItem('willeyChristmasAnswers',JSON.stringify(entries));document.getElementById('saved').textContent='Saved on this device! ❤️';document.getElementById('answer').value='';}
-async function shareText(text,title){if(navigator.share){try{await navigator.share({title,text});return 'Share sheet opened.'}catch(e){if(e.name==='AbortError')return 'Sharing cancelled.';}}try{await navigator.clipboard.writeText(text);return 'Copied to clipboard. Paste it into a family text!';}catch(e){return 'Sharing is not available in this browser. You can select and copy the text.'}}
-async function shareAnswer(){const who=document.getElementById('who').value.trim(),answer=document.getElementById('answer').value.trim();if(!who||!answer){document.getElementById('saved').textContent='Enter your name and an answer first.';return;}const msg=`Willey Family Christmas Question\n${questions[qi]}\n${who}: ${answer}`;document.getElementById('saved').textContent=await shareText(msg,'Family Christmas answer');}
-const challenges=[
-'Take a family photo and share one thing you are grateful for.',
-'Ask Nana or Papa to tell a favorite Christmas story from when they were young.',
-'Everybody name one thing they are excited to do in Sedona.',
-'Share a favorite memory with Noah.',
-'Pick a Christmas song and have everyone sing one line.',
-'Tell the funniest family-trip story you can remember.',
-'Give someone in the family a sincere Christmas compliment.',
-'Name one new tradition we should start this year.'
-];
-let ci=Math.floor(Date.now()/86400000)%challenges.length;
-function showChallenge(){document.getElementById('dailyChallenge').textContent=challenges[ci];}
-function nextChallenge(){ci=(ci+1)%challenges.length;showChallenge();}
-const trivia=[
-['What is traditionally placed at the top of a Christmas tree?','A star or an angel.'],
-["What color is Rudolph's nose?",'Red!'],
-['What plant is associated with Christmas kisses?','Mistletoe.'],
-["How many reindeer pull Santa's sleigh in the classic story?",'Eight, or nine when Rudolph joins them!'],
-['Which country is commonly associated with the origin of the modern Christmas tree tradition?','Germany.']
-];let ti=0;function showTrivia(){document.getElementById('triviaQuestion').textContent=trivia[ti][0];const a=document.getElementById('triviaAnswer');a.textContent='';a.hidden=true;}function showTriviaAnswer(){const a=document.getElementById('triviaAnswer');a.textContent=trivia[ti][1];a.hidden=false;}function nextTrivia(){ti=(ti+1)%trivia.length;showTrivia();}
-const sedonaFacts=[
-'Sedona is famous for its spectacular red sandstone formations.',
-'Bell Rock is one of Sedona’s most recognizable landmarks.',
-'Sedona is surrounded by the beautiful Coconino National Forest.',
-'Oak Creek Canyon is a popular scenic drive near Sedona.',
-'Sedona is known for hiking trails and beautiful sunsets.'
-];let si=0;function newSedonaFact(){si=(si+1)%sedonaFacts.length;document.getElementById('sedonaFact').textContent=sedonaFacts[si];}
-function getMemories(){try{return JSON.parse(localStorage.getItem('willeyChristmasMemories')||'[]')}catch(e){return []}}
-function renderMemories(){const list=document.getElementById('memoryList');list.innerHTML='';getMemories().forEach(m=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=m.who+' — ';li.append(strong,document.createTextNode(m.text+' ('+m.created+')'));list.appendChild(li);});}
-function addMemory(){const who=document.getElementById('memoryWho').value.trim(),textValue=document.getElementById('memoryText').value.trim();const status=document.getElementById('memoryStatus');if(!who||!textValue){status.textContent='Please enter your name and a memory.';return;}const entries=getMemories();entries.push({who,text:textValue,created:new Date().toLocaleString()});localStorage.setItem('willeyChristmasMemories',JSON.stringify(entries));document.getElementById('memoryText').value='';status.textContent='Added to this device’s memory book! ❤️';renderMemories();}
-async function shareMemories(){const entries=getMemories();if(!entries.length){document.getElementById('memoryStatus').textContent='Add a memory first.';return;}const text='Willey Family Christmas Memory Book\n\n'+entries.map(m=>`${m.who}: ${m.text} (${m.created})`).join('\n\n');document.getElementById('memoryStatus').textContent=await shareText(text,'Willey family memories');}
-showQuestion();showChallenge();showTrivia();renderMemories();
 </script>
 </body>
 </html>
